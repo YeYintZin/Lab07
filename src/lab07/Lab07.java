@@ -7,6 +7,7 @@ import javafx.animation.PathTransition;
 import javafx.animation.PauseTransition;
 import javafx.animation.RotateTransition;
 import javafx.animation.ScaleTransition;
+import javafx.animation.TranslateTransition;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -53,9 +54,12 @@ public class Lab07 extends Application {
         pt.setRate(-1);
         //Section B.1
         FadeTransition ft = new FadeTransition(Duration.millis(2000), lineB);
-        ft.setFromValue(0);
-        ft.setToValue(1);
+        ft.setFromValue(1);
+        ft.setToValue(0);
         ft.setCycleCount(1);
+        ft.setOnFinished(e -> {
+            lineB.setOpacity(1);
+        });
         //Section B.2
         ScaleTransition st = new ScaleTransition(Duration.millis(500), lineB);
         st.setByX(1.5);
@@ -75,6 +79,11 @@ public class Lab07 extends Application {
             rt.play();
         });
         //Section B.4
+        TranslateTransition tt = new TranslateTransition(Duration.millis(500), lineB);
+        tt.setToX(100);
+        rt.setOnFinished(e -> {
+            tt.play();
+        });
         
         Button play = new Button("Play");
         play.setLayoutX(50);
@@ -86,6 +95,13 @@ public class Lab07 extends Application {
             delay2.play();
         });
         root.getChildren().add(play);
+        Button exit = new Button("Exit");
+        exit.setLayoutX(150);
+        exit.setLayoutY(800);
+        exit.setOnAction(e -> {
+            stage.hide();
+        });
+        root.getChildren().add(exit);
 
         Scene scene = new Scene(root, 900, 900);
         stage.setScene(scene);
